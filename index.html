@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choudhary Furniture | Luxury Furniture Showroom</title>
+    <meta
+      name="description"
+      content="Choudhary Furniture is a premium international furniture brand crafting luxury sofas, beds, dining, office, and custom interiors with white-gold elegance."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css?v=20260716-2" />
+    <script src="js/script.js?v=20260716-2" defer></script>
+  </head>
+  <body>
+    <div class="page-loader" aria-hidden="true">
+      <div class="loader-card">
+        <div class="loader-ring"></div>
+        <p>Choudhary Furniture</p>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">A</span>
+          <span class="brand-text">
+            <strong>Choudhary</strong>
+            <small>Furniture Atelier</small>
+          </span>
+        </a>
+        <button class="nav-toggle" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html" class="active">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a href="contact.html" class="nav-cta">Book a Visit</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <p class="eyebrow">Premium International Furniture House</p>
+            <h1>Luxury spaces designed with timeless comfort.</h1>
+            <p class="hero-highlight">
+              Choudhary Furniture — crafted by hand, perfected over 40 years.
+            </p>
+            <p>
+              Discover sculptural sofas, masterful beds, artisan dining pieces,
+              and bespoke interiors crafted for modern luxury living.
+            </p>
+            <div class="hero-actions">
+              <a href="#collection" class="btn btn-primary">Shop Now</a>
+              <a href="#collection" class="btn btn-secondary">Explore Collection</a>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <strong>40+</strong>
+                <span>Years Crafting</span>
+              </div>
+              <div>
+                <strong>150+</strong>
+                <span>Design Awards</span>
+              </div>
+              <div>
+                <strong>24/7</strong>
+                <span>Concierge Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro section">
+        <div class="container intro-grid">
+          <div class="intro-card glass-card">
+            <p class="eyebrow">Our Signature</p>
+            <h2>White-gold interiors with architectural serenity.</h2>
+            <p>
+              We blend modern minimalism with master craftsmanship to bring an
+              elevated level of comfort and prestige into every home.
+            </p>
+          </div>
+          <div class="intro-card image-card">
+            <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80" alt="Premium wooden furniture interior" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="collection">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Curated Collection</p>
+              <h2>Luxury furniture for every room.</h2>
+            </div>
+            <a href="services.html" class="text-link">View design services</a>
+          </div>
+          <div class="products-grid" id="products-grid"></div>
+        </div>
+      </section>
+
+      <section class="section highlight-section">
+        <div class="container highlight-grid">
+          <div>
+            <p class="eyebrow">Craftsmanship</p>
+            <h2>Personalized showroom experiences for private residences and hospitality.</h2>
+          </div>
+          <div class="highlight-points">
+            <div>Custom upholstery</div>
+            <div>Made-to-order dimensions</div>
+            <div>White-glove installation</div>
+            <div>Global shipping</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a href="index.html" class="brand footer-brand">
+            <span class="brand-mark">A</span>
+            <span class="brand-text">
+              <strong>Choudhary</strong>
+              <small>Furniture Atelier</small>
+            </span>
+          </a>
+          <p>Elegant furniture collections with bespoke detailing and premium execution.</p>
+        </div>
+        <div class="footer-contact-highlight">
+          <h3>Contact Us</h3>
+          <ul>
+            <li><strong>Email:</strong> hello@choudharyfurniture.com</li>
+            <li><strong>Phone:</strong> +971 4 555 2188</li>
+            <li><strong>Address:</strong> Dubai Design District</li>
+          </ul>
+          <a href="https://wa.me/9217637199" class="btn btn-primary footer-whatsapp-btn" target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="back-to-top" aria-label="Back to top">↑</button>
+
+    <div class="modal" id="product-modal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close" aria-label="Close details">×</button>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+  </body>
+</html>

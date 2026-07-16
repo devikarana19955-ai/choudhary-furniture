@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Choudhary Furniture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css?v=20260716-2" />
+    <style>
+      body { background: #f7f3eb; }
+      .admin-layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+      .sidebar { background: #161616; color: white; padding: 2rem 1.2rem; }
+      .sidebar a { display: block; padding: 0.8rem 0.9rem; border-radius: 12px; margin-bottom: 0.4rem; color: rgba(255,255,255,0.84); }
+      .sidebar a.active, .sidebar a:hover { background: rgba(200,169,106,0.22); color: white; }
+      .main-panel { padding: 2rem; }
+      .admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+      .admin-card { padding: 1.2rem; border-radius: 18px; background: white; box-shadow: var(--shadow); }
+      .admin-card textarea, .admin-card input, .admin-card select { width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem 0.9rem; margin-bottom: 0.8rem; }
+      .admin-card button { margin-top: 0.3rem; }
+      .admin-section { display: none; }
+      .admin-section.active { display: block; }
+      .stat-card { padding: 1rem; border-radius: 16px; background: linear-gradient(135deg, #f8ecdb, #fff); border: 1px solid rgba(200,169,106,0.25); }
+      .stat-card strong { display: block; font-size: 1.4rem; color: var(--gold); }
+      .list-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(31,31,31,0.06); }
+      .list-item p { margin: 0.25rem 0 0; color: var(--muted); }
+      .pill { display: inline-flex; padding: 0.35rem 0.7rem; border-radius: 999px; background: rgba(200,169,106,0.18); color: var(--gold); font-size: 0.8rem; font-weight: 700; }
+      .pill.muted { background: rgba(31,31,31,0.08); color: var(--muted); }
+      .inline-actions { display: flex; align-items: center; gap: 0.5rem; }
+      .btn.small { padding: 0.5rem 0.75rem; font-size: 0.85rem; }
+      .main-panel .btn-secondary {
+        background: rgba(200,169,106,0.12);
+        color: #8a7a5a;
+        border: 1px solid rgba(200,169,106,0.3);
+      }
+      .main-panel .btn-secondary:hover {
+        background: rgba(200,169,106,0.25);
+        color: #6b5e42;
+      }
+      #admin-toast { position: fixed; right: 1rem; bottom: 1rem; background: #161616; color: white; padding: 0.9rem 1rem; border-radius: 999px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.25s ease; z-index: 1000; }
+      #admin-toast.show { opacity: 1; transform: translateY(0); }
+      @media (max-width: 920px) { .admin-layout { grid-template-columns: 1fr; } .sidebar { order: 2; } .admin-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <h2>Choudhary Admin</h2>
+        <a href="#" data-section="dashboard" class="active">Dashboard</a>
+        <a href="#" data-section="products">Add Product</a>
+        <a href="#" data-section="products">Edit Product</a>
+        <a href="#" data-section="products">Delete Product</a>
+        <a href="#" data-section="customers">Customers</a>
+        <a href="#" data-section="messages">Messages</a>
+        <a href="#" data-section="gallery">Gallery</a>
+        <a href="#" data-section="settings">Website Settings</a>
+        <a href="index.html">Logout</a>
+      </aside>
+      <main class="main-panel" id="content-panel">
+        <h1>Premium Admin Dashboard</h1>
+        <p>Manage products, company content, services, and homepage experiences.</p>
+
+        <section id="dashboard-view" class="admin-section active">
+          <div class="admin-grid" id="dashboard-summary"></div>
+          <div class="admin-grid" style="margin-top: 1rem;">
+            <div class="admin-card">
+              <h3>Recent Messages</h3>
+              <div id="recent-messages"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="products-view" class="admin-section">
+          <div class="admin-grid">
+            <div class="admin-card">
+              <h3>Add Product</h3>
+              <form id="add-product-form">
+                <input name="product-name" type="text" placeholder="Product Name" />
+                <input name="product-category" type="text" placeholder="Category" />
+                <input name="product-image" type="file" accept="image/*" />
+                <input name="product-price" type="number" placeholder="Price" />
+                <input name="product-discount" type="number" placeholder="Discount (%)" />
+                <input name="product-stock" type="number" placeholder="Stock" />
+                <textarea name="product-description" rows="4" placeholder="Description"></textarea>
+                <button class="btn btn-primary" type="submit">Save Product</button>
+              </form>
+            </div>
+            <div class="admin-card">
+              <h3>Edit Product</h3>
+              <form id="edit-product-form">
+                <select id="edit-product-select"></select>
+                <input name="edit-product-id" id="edit-product-id" type="text" placeholder="Product ID" readonly />
+                <input name="edit-product-name" id="edit-product-name" type="text" placeholder="Product Name" />
+                <input name="edit-product-category" id="edit-product-category" type="text" placeholder="Category" />
+                <input name="edit-product-image" id="edit-product-image" type="file" accept="image/*" />
+                <input name="edit-product-price" id="edit-product-price" type="number" placeholder="Price" />
+                <input name="edit-product-discount" id="edit-product-discount" type="number" placeholder="Discount (%)" />
+                <input name="edit-product-stock" id="edit-product-stock" type="number" placeholder="Stock" />
+                <textarea name="edit-product-description" id="edit-product-description" rows="4" placeholder="Description"></textarea>
+                <button class="btn btn-primary" type="submit">Update Product</button>
+              </form>
+              <div id="products-admin-list" style="margin-top: 0.8rem;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="customers-view" class="admin-section">
+          <div class="admin-card">
+            <h3>Customers</h3>
+            <div id="customers-list"></div>
+          </div>
+        </section>
+
+        <section id="messages-view" class="admin-section">
+          <div class="admin-card">
+            <h3>Messages</h3>
+            <div id="messages-list"></div>
+          </div>
+        </section>
+
+        <section id="gallery-view" class="admin-section">
+          <div class="admin-grid">
+            <div class="admin-card">
+              <h3>Add Gallery Item</h3>
+              <form id="gallery-form">
+                <input name="gallery-title" type="text" placeholder="Title" />
+                <input name="gallery-url" type="text" placeholder="Image URL" />
+                <button class="btn btn-primary" type="submit">Add Image</button>
+              </form>
+            </div>
+            <div class="admin-card">
+              <h3>Gallery</h3>
+              <div id="gallery-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="settings-view" class="admin-section">
+          <div class="admin-card">
+            <h3>Website Settings</h3>
+            <form id="settings-form">
+              <input name="settings-site-title" id="settings-site-title" type="text" placeholder="Site Title" />
+              <input name="settings-email" id="settings-email" type="email" placeholder="Email" />
+              <input name="settings-phone" id="settings-phone" type="text" placeholder="Phone" />
+              <input name="settings-address" id="settings-address" type="text" placeholder="Address" />
+              <input name="settings-hero" id="settings-hero" type="text" placeholder="Hero Headline" />
+              <input name="settings-whatsapp" id="settings-whatsapp" type="text" placeholder="WhatsApp Number (e.g. 97145552188)" />
+              <button class="btn btn-primary" type="submit">Save Settings</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="admin-toast"></div>
+    <script src="admin.js?v=20260716-2"></script>
+  </body>
+</html>
