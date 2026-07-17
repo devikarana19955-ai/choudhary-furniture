@@ -1316,7 +1316,7 @@ const applyAdminSettings = () => {
     const contactPoints = document.querySelectorAll('.contact-points p');
     contactPoints.forEach((p) => {
       if (p.textContent.startsWith('Address:') && settings.address) {
-        p.innerHTML = `<strong>Address:</strong> ${settings.address}, Dubai, UAE`;
+        p.innerHTML = `<strong>Address:</strong> ${settings.address}`;
       }
       if (p.textContent.startsWith('Phone:') && settings.phone) {
         p.innerHTML = `<strong>Phone:</strong> ${settings.phone}`;

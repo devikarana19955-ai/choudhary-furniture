@@ -19,9 +19,9 @@ const defaultState = {
   ],
   settings: {
     siteTitle: 'Choudhary Furniture',
-    email: 'hello@choudharyfurniture.com',
-    phone: '+971 4 555 2188',
-    address: 'Dubai Design District',
+    email: 'ankit@choudharyfurniture.com',
+    phone: '+91 9217637199',
+    address: '6/4, Furniture Block, Kirti Nagar, New Delhi – 110015',
     heroHeadline: 'Crafted by hand, perfected over 40 years.',
     whatsapp: '9217637199'
   }
